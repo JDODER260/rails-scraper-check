@@ -101,9 +101,10 @@ class RailsTest < Minitest::Test
   end
 
   def test_never_asked
-    hello = ask("/sign-in", HOME)
-    signed_in = cookie(hello[1])
-    assert_equal "the page", ask("/a", "HTTP_COOKIE" => signed_in)[2], "#{hello} #{LOG.string}"
+    status, headers, = ask("/sign-in", HOME)
+    assert_equal 200, status, LOG.string
+    signed_in = cookie(headers)
+    assert_equal "the page", ask("/a", "HTTP_COOKIE" => signed_in)[2]
     %w[/webhooks/x /up /rails/active_storage/blobs/x /cable].each { |path| assert_equal 200, ask(path)[0], path }
     assert_equal 422, ask("/form", method: "PUT")[0] # Rails' own check of forms has it
   end

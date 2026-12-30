@@ -8,6 +8,7 @@ gem "actionpack", ENV.fetch("RAILS", ">= 7.1")
 core = ENV.fetch("SCRAPER_CHECK_CORE", File.expand_path("../scraper-check-ruby", __dir__))
 gem "scraper-check", path: core if File.exist?(core)
 
+gem "json", "< 3" if ENV["RAILS"].to_s.include?("8.0") # Rails 8.0 can't write a session cookie with a newer one
 gem "minitest"
 gem "railties", ENV.fetch("RAILS", ">= 7.1")
 gem "rake"
